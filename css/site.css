@@ -843,3 +843,11 @@ details.acc[open] { border-color: var(--line-teal); }
 @media (max-width: 720px) {
   .pkg-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* v1.5  story sections (problem -> guide -> plan -> result) */
+.section--story { padding-block: clamp(2.2rem, 5vw, 3.6rem); }
+.section--story .prose h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.25; display: block; }
+.section--story .prose h2::before { display: none; }
+.section--story .prose p { font-size: 1.06rem; }
+.after-steps { max-width: 62ch; margin: 0 0 1.4rem; color: var(--ink); font-size: 1.05rem; }
+.cta-band .hint { margin-block-start: .5rem; font-size: .85rem; }
