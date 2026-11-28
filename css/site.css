@@ -865,3 +865,142 @@ details.acc[open] { border-color: var(--line-teal); }
 /* v1.7: Kaye-Li avatar */
 .agent-av-wrap{margin:0 0 .8rem}
 .agent-av{width:112px;height:112px;border-radius:50%;display:block;object-fit:cover}
+
+/* ================================================================
+   v2.0 PALETTE (Idan, 28 Nov 2026). The site uses ONLY these six colours, exactly, plus white as a neutral paper for cards:
+     #1A1A1F  ink        body text, footer, darkest band
+     #2D2B55  deep       link and heading accents, dark bands, secondary buttons
+     #6A5ACD  iris       borders, icons, small marks, focus (never small text on sand)
+     #A678B9  orchid     decoration only: rings, quote marks, gradient ends
+     #F0D9B5  sand       page and section surfaces, text on dark bands
+     #F4A62A  amber      THE action colour: primary buttons, in-progress, step numbers, highlights
+   Rule: dark family (ink, deep, iris, orchid) = structure and text; warm family (sand, amber) = surface and action.
+   One accent family per area. Never invent nearby shades. See design/PALETTE.md.
+   ================================================================ */
+:root {
+  --p-ink: #1A1A1F; --p-deep: #2D2B55; --p-iris: #6A5ACD; --p-orchid: #A678B9; --p-sand: #F0D9B5; --p-amber: #F4A62A;
+  --bg: #F0D9B5; --bg-2: #F0D9B5; --bg-3: #2D2B55;
+  --ink: #1A1A1F; --ink-soft: rgba(26,26,31,.82); --ink-faint: rgba(26,26,31,.70);
+  --link: #2D2B55; --teal-strong: #2D2B55; --violet-strong: #6A5ACD; --green-strong: #2D2B55;
+  --teal: #F4A62A; --teal-deep: #F4A62A; --teal-ink: #1A1A1F; --violet: #A678B9; --magenta: #A678B9; --green: #F0D9B5;
+  --glass: #ffffff; --glass-strong: #ffffff; --line: rgba(45,43,85,.20);
+  --line-teal: rgba(45,43,85,.45); --line-violet: rgba(106,90,205,.45);
+}
+body { background: #F0D9B5; color: #1A1A1F; }
+body::before {
+  background:
+    radial-gradient(60% 40% at 90% 0%, rgba(166,120,185,0.18), transparent 70%),
+    radial-gradient(50% 40% at 5% 10%, rgba(106,90,205,0.12), transparent 70%),
+    linear-gradient(to bottom, rgba(240,217,181,0.95), rgba(240,217,181,0.97)),
+    url("../assets/img/33-section-rune-grid.jpg") center / cover no-repeat;
+}
+a { color: #2D2B55; text-decoration-color: #6A5ACD; text-decoration-thickness: 2px; }
+a:hover { color: #1A1A1F; text-decoration-color: #F4A62A; }
+:focus-visible { outline: 3px solid #6A5ACD; outline-offset: 3px; }
+
+/* header */
+.site-header { background: rgba(240,217,181,.95); border-block-end-color: rgba(45,43,85,.22); }
+.site-header::after { background: linear-gradient(90deg, transparent, #F4A62A 30%, #A678B9 70%, transparent); }
+.brand-mark { background: conic-gradient(from 0deg, #F4A62A, #A678B9, #6A5ACD, #F4A62A); }
+.main-nav a { color: #2D2B55; }
+.main-nav a:hover, .main-nav a[aria-current="page"] { color: #1A1A1F; }
+.lang-switch, .nav-toggle { color: #2D2B55; border-color: #2D2B55; background: transparent; }
+.lang-switch:hover { color: #F0D9B5; background: #2D2B55; border-color: #2D2B55; }
+
+/* heroes: dark art behind, tinted into the palette; readable panel in front */
+.hero-bg { filter: hue-rotate(62deg) saturate(.85) brightness(.92); }
+.hero::after { background: linear-gradient(to bottom, rgba(45,43,85,0.50) 0%, rgba(26,26,31,0.40) 75%, rgba(26,26,31,0.0) 100%); }
+.hero-panel, .hero-copy { background: rgba(255,255,255,0.95); border-color: rgba(255,255,255,.7); box-shadow: 0 30px 60px -28px rgba(26,26,31,.6); }
+.hero-panel::before { background: linear-gradient(90deg, #F4A62A, #A678B9); }
+.hero-frame { background: conic-gradient(from 210deg, #F4A62A, #A678B9, #6A5ACD, #F4A62A); box-shadow: 0 0 60px -14px rgba(244,166,42,.55), 0 0 120px -40px rgba(106,90,205,.6); }
+.rune-ring { color: #F4A62A; }
+.rune-ring .glyphs { color: #A678B9; stroke: #A678B9; }
+.eyebrow { color: #2D2B55; }
+.q-label { color: #2D2B55; }
+.q-num { color: #2D2B55; border-color: #6A5ACD; background: rgba(106,90,205,.10); }
+.proof li { background: #F0D9B5; border-color: rgba(45,43,85,.25); color: #1A1A1F; }
+.proof strong { color: #2D2B55; }
+
+/* buttons: amber is the only action colour */
+.btn-primary { color: #1A1A1F; background: #F4A62A; border-color: #F4A62A; box-shadow: 0 10px 26px -12px rgba(244,166,42,.9), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn-primary:hover { color: #F0D9B5; background: #2D2B55; border-color: #2D2B55; box-shadow: 0 16px 30px -14px rgba(45,43,85,.8); }
+.btn-ghost { color: #2D2B55; border-color: #2D2B55; background: transparent; }
+.btn-ghost:hover { color: #F0D9B5; border-color: #2D2B55; background: #2D2B55; }
+.text-link { color: #2D2B55; border-bottom: 2px solid #6A5ACD; }
+.text-link:hover { color: #1A1A1F; border-bottom-color: #F4A62A; }
+
+/* sections and cards */
+.section--alt { background: linear-gradient(to bottom, transparent, rgba(45,43,85,.07) 12%, rgba(45,43,85,.07) 88%, transparent); }
+.section--runes { background: radial-gradient(60% 60% at 50% 40%, rgba(106,90,205,.07), transparent 70%); }
+.glass { background: #ffffff; border-color: rgba(45,43,85,.18); box-shadow: 0 14px 34px -24px rgba(26,26,31,.45); }
+.card:hover { border-color: #6A5ACD; }
+.card-media, .card-media--gallery, .svc-photo { background: #2D2B55; }
+.hud:hover::before { border-color: #F4A62A; }
+.hud:hover::after { border-color: #6A5ACD; }
+.medallion, .value-icon, .acc-ic { color: #2D2B55; background: rgba(106,90,205,.10); border-color: rgba(106,90,205,.45); box-shadow: none; }
+.value-card:nth-child(2) .value-icon, .value-card:nth-child(3) .value-icon { color: #2D2B55; background: rgba(106,90,205,.10); border-color: rgba(106,90,205,.45); }
+.privacy-note .icon, .svc-list .icon { color: #2D2B55; }
+.emblem img { filter: drop-shadow(0 0 30px rgba(106,90,205,.35)); }
+.strip-photo { background: linear-gradient(150deg, #F4A62A, #A678B9); }
+.strip .estimate, .pull { border-inline-start-color: #F4A62A; }
+.step-icon { background: #F4A62A; color: #1A1A1F; }
+.aud-link:hover h3 { color: #6A5ACD; }
+details.acc > summary::after { color: #2D2B55; }
+.pkg-for { color: #2D2B55; }
+.tick li::before { border-right-color: #2D2B55; border-bottom-color: #2D2B55; }
+
+/* status labels */
+.status--done { color: #F0D9B5; background: #2D2B55; border-color: #2D2B55; }
+.status--progress { color: #1A1A1F; background: #F4A62A; border-color: #F4A62A; }
+.status--dev { color: #2D2B55; background: rgba(106,90,205,.14); border-color: #6A5ACD; }
+.status--done::before { background: #F4A62A; box-shadow: none; }
+.status--progress::before { background: #1A1A1F; box-shadow: none; }
+.status--dev::before { background: #6A5ACD; box-shadow: none; }
+
+/* prose, timeline, quotes */
+.prose h2::before { border-color: #F4A62A; }
+.prose blockquote { background: rgba(106,90,205,.08); border-inline-start-color: #6A5ACD; color: #1A1A1F; }
+.timeline::before { background: linear-gradient(to bottom, #F4A62A, #6A5ACD); }
+.timeline li::before { background: #F0D9B5; border-color: #2D2B55; }
+.timeline time { color: #2D2B55; }
+.tq::before { color: rgba(106,90,205,.30); }
+.tq .av { background: linear-gradient(135deg, #2D2B55, #6A5ACD); color: #F0D9B5; }
+.tq--feature.glass { background: linear-gradient(135deg, #2D2B55, #1A1A1F); border-color: #6A5ACD; }
+.tq--feature::before { color: rgba(244,166,42,.55); }
+
+/* form */
+.field input:focus-visible, .field textarea:focus-visible { border-color: #6A5ACD; box-shadow: 0 0 0 4px rgba(106,90,205,.20); }
+.req { color: #2D2B55; }
+.form-status--ok { border-color: #2D2B55; }
+.form-status--warn { border-color: #F4A62A; }
+/* error messages keep a functional red for accessibility (the only colour outside the palette) */
+
+/* CTA band and footer: the dark moment */
+.cta-band, .cta-band.glass { background: linear-gradient(135deg, #2D2B55, #1A1A1F); color: #F0D9B5; border-color: #F4A62A; box-shadow: 0 24px 50px -28px rgba(26,26,31,.8); }
+.cta-band h2 { color: #F0D9B5; }
+.cta-band p, .cta-band .hint { color: #F0D9B5; }
+.cta-band .btn-primary:hover { background: #F0D9B5; color: #1A1A1F; border-color: #F0D9B5; }
+.cta-band .btn-ghost { color: #F0D9B5; border-color: #F0D9B5; }
+.cta-band .btn-ghost:hover { background: #F0D9B5; color: #1A1A1F; }
+.site-footer { background: #1A1A1F; color: #F0D9B5; }
+.site-footer a { color: #F0D9B5; text-decoration-color: #A678B9; }
+.site-footer a:hover { color: #F4A62A; }
+.site-footer p, .site-footer li { color: #F0D9B5; }
+.footer-name strong { color: #F4A62A; }
+
+/* v2.0 palette: section divider and bands */
+.section + .section::before, .hero + .section::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 22'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236A5ACD' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%236A5ACD'/%3E%3Cstop offset='1' stop-color='%236A5ACD' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 11H250M310 11H560' stroke='url(%23g)' stroke-width='1.5'/%3E%3Cpath d='M280 3L288 11L280 19L272 11Z' fill='%23F4A62A' stroke='%232D2B55' stroke-width='1.5'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.band--connection::after { background-image: linear-gradient(to bottom, var(--bg), rgba(240,217,181,.92) 18%, rgba(240,217,181,.92) 82%, var(--bg)), url("../assets/img/32-section-connection.jpg"); }
+.band--workshop::after { background-image: linear-gradient(to bottom, var(--bg), rgba(240,217,181,.92) 18%, rgba(240,217,181,.94) 82%, var(--bg)), url("../assets/img/35-section-workshop-blur.jpg"); }
+.section--runes::after { background: linear-gradient(to bottom, var(--bg), rgba(240,217,181,.93) 15%, rgba(240,217,181,.93) 85%, var(--bg)), url("../assets/img/33-section-rune-grid.jpg") center / cover no-repeat; }
+.medallion--art { background: #F0D9B5; border-color: rgba(45,43,85,.2); }
+.org { background: rgba(240,217,181,.55); border-color: rgba(45,43,85,.22); color: #1A1A1F; }
+.form-status { background: #F0D9B5; border-color: rgba(45,43,85,.3); color: #1A1A1F; }
+.photo-band figure { background: #2D2B55; }
+.field input, .field textarea { border-color: #2D2B55; }
+.step-num, .value-num { color: rgba(45,43,85,.16); }
+.tq--feature blockquote, .tq--feature blockquote p { color: #F0D9B5; }
+.tq--feature .who, .tq--feature .who span, .tq--feature .who strong { color: #F0D9B5; }
+.tq--feature .av { background: #F4A62A; color: #1A1A1F; }
