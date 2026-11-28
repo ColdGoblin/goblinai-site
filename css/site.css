@@ -851,3 +851,13 @@ details.acc[open] { border-color: var(--line-teal); }
 .section--story .prose p { font-size: 1.06rem; }
 .after-steps { max-width: 62ch; margin: 0 0 1.4rem; color: var(--ink); font-size: 1.05rem; }
 .cta-band .hint { margin-block-start: .5rem; font-size: .85rem; }
+
+/* v1.6: Neve Midbar screenshots */
+.nm-shots { margin-top: 2.2rem; }
+.nm-shots h3 { margin: 0 0 1rem; }
+.nm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.nm-grid figure:first-child { grid-column: 1 / -1; }
+.nm-grid figure { margin: 0; background: var(--surface, #fff); border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: var(--radius, 16px); overflow: hidden; display: flex; flex-direction: column; }
+.nm-grid img { width: 100%; height: auto; display: block; }
+.nm-grid figcaption { padding: .7rem .9rem .9rem; font-size: .9rem; color: var(--ink-soft, #555); }
+@media (max-width: 900px) { .nm-grid { grid-template-columns: minmax(0, 1fr); } }
