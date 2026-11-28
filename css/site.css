@@ -1004,3 +1004,24 @@ details.acc > summary::after { color: #2D2B55; }
 .tq--feature blockquote, .tq--feature blockquote p { color: #F0D9B5; }
 .tq--feature .who, .tq--feature .who span, .tq--feature .who strong { color: #F0D9B5; }
 .tq--feature .av { background: #F4A62A; color: #1A1A1F; }
+
+/* ================================================================
+   v1.5 (28 Nov 2026): home restructure. Tokens only, no new colours.
+   ================================================================ */
+.svc-main--plain { align-items: stretch; }
+.way { margin: 0; display: grid; gap: .8rem; }
+.way dt { font-weight: 800; font-size: .88rem; color: var(--ink); margin-bottom: .1rem; }
+.way dd { margin: 0; color: var(--ink-soft); }
+.aud-line { margin: 1.8rem 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 1.08rem; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.4rem; }
+.hero-copy .cta-note { margin-top: .9rem; }
+.hero--home .hero-copy .lede { order: 0; margin: .8rem 0 1.2rem; }
+.proof-card .way { margin-top: .4rem; }
+.tq-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: stretch; }
+.strip .proof { margin: .3rem 0 1.1rem; }
+.faq-card h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
+.home-form h2 { margin: 0; }
+.home-form .form-lede { margin: 0; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .tq-pair { grid-template-columns: minmax(0, 1fr); }
+}
