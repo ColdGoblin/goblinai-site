@@ -861,3 +861,7 @@ details.acc[open] { border-color: var(--line-teal); }
 .nm-grid img { width: 100%; height: auto; display: block; }
 .nm-grid figcaption { padding: .7rem .9rem .9rem; font-size: .9rem; color: var(--ink-soft, #555); }
 @media (max-width: 900px) { .nm-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* v1.7: Kaye-Li avatar */
+.agent-av-wrap{margin:0 0 .8rem}
+.agent-av{width:96px;height:96px;border-radius:50%;display:block;object-fit:cover}
