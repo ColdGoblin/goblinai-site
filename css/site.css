@@ -864,4 +864,4 @@ details.acc[open] { border-color: var(--line-teal); }
 
 /* v1.7: Kaye-Li avatar */
 .agent-av-wrap{margin:0 0 .8rem}
-.agent-av{width:96px;height:96px;border-radius:50%;display:block;object-fit:cover}
+.agent-av{width:112px;height:112px;border-radius:50%;display:block;object-fit:cover}
