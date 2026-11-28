@@ -20,6 +20,21 @@
     });
   }
 
+
+  // Open the accordion that a link such as services.html#training points to.
+  function openFromHash() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.tagName === 'DETAILS' ? el : el.querySelector('details');
+    if (d) d.open = true;
+    var host = el.closest ? el.closest('details') : null;
+    if (host) host.open = true;
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
   var form = document.getElementById('contact-form');
   if (!form) return;
   var msgs = JSON.parse(form.getAttribute('data-messages'));
