@@ -1017,6 +1017,7 @@ details.acc > summary::after { color: #2D2B55; }
 .hero-copy .cta-note { margin-top: .9rem; }
 .hero--home .hero-copy .lede { order: 0; margin: .8rem 0 1.2rem; }
 .proof-card .way { margin-top: .4rem; }
+.proof-quotes { margin-top: 2.6rem; }
 .tq-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: stretch; }
 .strip .proof { margin: .3rem 0 1.1rem; }
 .faq-card h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
