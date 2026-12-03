@@ -291,10 +291,7 @@ h3 { font-size: 1.14rem; }
 .card .card-foot { margin-block-start: auto; padding-block-start: .6rem; }
 .card-media { margin: -1.4rem -1.4rem .6rem; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: #0e1226; position: relative; }
 .card-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-/* example screenshots: one shared frame, whole image, palette mat */
-.card-media--shot { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 1.1rem; }
-.card-media--shot img { aspect-ratio: auto; height: auto; max-height: 100%; object-fit: contain; border-radius: var(--radius-s); }
-.card-media--game { align-items: flex-start; padding-block-start: 0; } /* the phone starts at the frame edge */
+.card-media--shot img { aspect-ratio: auto; height: auto; }
 .card-media--gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #0e1226; }
 .card-media--gallery .g-main { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .card-media--gallery .g-thumb { aspect-ratio: 16 / 9; object-position: center; }
