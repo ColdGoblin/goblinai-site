@@ -854,14 +854,29 @@ details.acc[open] { border-color: var(--line-teal); }
 .cta-band .hint { margin-block-start: .5rem; font-size: .85rem; }
 
 /* v1.6: Neve Midbar screenshots */
-.nm-shots { margin-top: 2.2rem; }
+.nm-feature { margin-bottom: 1.5rem; }
+.nm-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.nm-feature .nm-intro .card-media { margin: 0; border-radius: var(--radius, 16px); overflow: hidden; }
+.nm-text > :first-child { margin-top: 0; }
+.nm-shots { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line, rgba(0,0,0,.1)); }
 .nm-shots h3 { margin: 0 0 1rem; }
 .nm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .nm-grid figure:first-child { grid-column: 1 / -1; }
 .nm-grid figure { margin: 0; background: var(--surface, #fff); border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: var(--radius, 16px); overflow: hidden; display: flex; flex-direction: column; }
 .nm-grid img { width: 100%; height: auto; display: block; }
 .nm-grid figcaption { padding: .7rem .9rem .9rem; font-size: .9rem; color: var(--ink-soft, #555); }
-@media (max-width: 900px) { .nm-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .nm-grid, .nm-intro { grid-template-columns: minmax(0, 1fr); } }
+
+/* "In the field": two wide pictures, then three */
+.gallery--field { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gallery--field .gallery-item { grid-column: span 2; aspect-ratio: 4 / 3; }
+.gallery--field .gallery-item:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 16 / 9; }
+.gallery--field .gallery-item:nth-child(2) img { object-position: center top; }
+@media (max-width: 800px) {
+  .gallery--field { grid-template-columns: minmax(0, 1fr); }
+  .gallery--field .gallery-item:nth-child(n) { grid-column: auto; }
+  .gallery--field .gallery-item:first-child { aspect-ratio: 16 / 9; }
+}
 
 /* v1.7: Kaye-Li avatar */
 .agent-av-wrap{margin:0 0 .8rem}
